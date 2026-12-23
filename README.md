@@ -8,7 +8,7 @@ O script lê os feeds RSS do YouTube (DiaTV e Diva Depressão) e do Google Notí
 Os itens novos são enviados ao canal por um webhook do Discord.
 O arquivo vistos.json guarda o que já foi enviado, para não repetir.
 
-##Tecnologias
+## Tecnologias
 Python · requests · feedparser · python-dotenv · webhook do Discord · GitHub Actions
 
 ## Como usar no seu servidor
