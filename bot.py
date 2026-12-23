@@ -45,14 +45,17 @@ def salvar(vistos):
 
 
 def postar(titulo, link):
-    resposta = requests.post(
-        WEBHOOK,
-        json={
-            "content": f"📰 **{titulo}**\n{link}",
-            "allowed_mentions": {"parse": []},
-        },
-        timeout=20,
-    )
+    try:
+        resposta = requests.post(
+            WEBHOOK,
+            json={
+                "content": f"📰 **{titulo}**\n{link}",
+                "allowed_mentions": {"parse": []},
+            },
+            timeout=20,
+        )
+    except requests.RequestException:
+        raise SystemExit("Falha de conexão com o Discord")
     if not resposta.ok:
         raise SystemExit(f"Discord respondeu {resposta.status_code}")
 
