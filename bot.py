@@ -19,7 +19,8 @@ FEEDS = [
 ]
 TERMO = "corrida das blogueiras"
 ARQUIVO = Path("vistos.json")
-MAXIMO = 5  # limite de mensagens por execução
+MAXIMO = 5  
+CARGO = "1585184555709505656"
 
 
 def buscar():
@@ -48,7 +49,7 @@ def postar(titulo, link):
     if "youtube.com" in link:
         mensagem = {"content": f"🎬 **Vídeo novo sobre a Corrida!**\n{link}"}
     else:
-        # o Google Notícias manda o título como "Manchete - Veículo"
+        
         manchete, separador, fonte = titulo.rpartition(" - ")
         if not separador:
             manchete, fonte = titulo, "Google Notícias"
@@ -63,7 +64,8 @@ def postar(titulo, link):
             }]
         }
 
-    mensagem["allowed_mentions"] = {"parse": []}
+    mensagem["content"] = f"<@&{CARGO}> " + mensagem.get("content", "")
+    mensagem["allowed_mentions"] = {"parse": [], "roles": [CARGO]}
     try:
         resposta = requests.post(WEBHOOK, json=mensagem, timeout=20)
     except requests.RequestException:
@@ -85,7 +87,7 @@ def main():
         postar(titulo, link)
         vistos.add(chave)
         salvar(vistos)
-        time.sleep(2)  # respeita o limite do Discord
+        time.sleep(2)  
 
 
 if __name__ == "__main__":
