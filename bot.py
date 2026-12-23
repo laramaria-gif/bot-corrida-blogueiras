@@ -45,20 +45,31 @@ def salvar(vistos):
 
 
 def postar(titulo, link):
+    if "youtube.com" in link:
+        mensagem = {"content": f"🎬 **Vídeo novo sobre a Corrida!**\n{link}"}
+    else:
+        # o Google Notícias manda o título como "Manchete - Veículo"
+        manchete, separador, fonte = titulo.rpartition(" - ")
+        if not separador:
+            manchete, fonte = titulo, "Google Notícias"
+        mensagem = {
+            "embeds": [{
+                "author": {"name": "👑 Notícia da Corrida das Blogueiras"},
+                "title": manchete[:256],
+                "url": link,
+                "description": f"[Ler a matéria completa]({link})",
+                "color": 0xE91E8C,  # rosa
+                "footer": {"text": f"Fonte: {fonte}"},
+            }]
+        }
+
+    mensagem["allowed_mentions"] = {"parse": []}
     try:
-        resposta = requests.post(
-            WEBHOOK,
-            json={
-                "content": f"📰 **{titulo}**\n{link}",
-                "allowed_mentions": {"parse": []},
-            },
-            timeout=20,
-        )
+        resposta = requests.post(WEBHOOK, json=mensagem, timeout=20)
     except requests.RequestException:
         raise SystemExit("Falha de conexão com o Discord")
     if not resposta.ok:
         raise SystemExit(f"Discord respondeu {resposta.status_code}")
-
 
 def main():
     primeira_vez = not ARQUIVO.exists()
