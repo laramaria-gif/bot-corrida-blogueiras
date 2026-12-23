@@ -20,7 +20,10 @@ FEEDS = [
 TERMO = "corrida das blogueiras"
 ARQUIVO = Path("vistos.json")
 MAXIMO = 5  
+<<<<<<< HEAD
 CARGO = "1585184555709505656"
+=======
+>>>>>>> e290bf3a428f9f9c19ab2153812e8b4ca3a7afee
 
 
 def buscar():
@@ -38,7 +41,7 @@ def buscar():
             if TERMO in e.title.lower():
                 data = e.get("published_parsed") or time.gmtime(0)
                 itens.append((tuple(data), e.id, e.title, e.link))
-    return sorted(itens)  # do mais antigo para o mais novo
+    return sorted(itens)  
 
 
 def salvar(vistos):
@@ -79,7 +82,7 @@ def main():
     novos = [item for item in buscar() if item[1] not in vistos]
 
     if primeira_vez:
-        # evita despejar notícias antigas no canal
+        
         vistos.update(item[1] for item in novos[:-3])
         novos = novos[-3:]
 
