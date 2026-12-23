@@ -20,10 +20,7 @@ FEEDS = [
 TERMO = "corrida das blogueiras"
 ARQUIVO = Path("vistos.json")
 MAXIMO = 5  
-<<<<<<< HEAD
 CARGO = "1585184555709505656"
-=======
->>>>>>> e290bf3a428f9f9c19ab2153812e8b4ca3a7afee
 
 
 def buscar():
