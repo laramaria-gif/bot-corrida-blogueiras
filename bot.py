@@ -19,7 +19,7 @@ FEEDS = [
 ]
 TERMO = "corrida das blogueiras"
 ARQUIVO = Path("vistos.json")
-MAXIMO = 5  # limite de mensagens por execução
+MAXIMO = 5  
 
 
 def buscar():
@@ -37,7 +37,7 @@ def buscar():
             if TERMO in e.title.lower():
                 data = e.get("published_parsed") or time.gmtime(0)
                 itens.append((tuple(data), e.id, e.title, e.link))
-    return sorted(itens)  # do mais antigo para o mais novo
+    return sorted(itens)  
 
 
 def salvar(vistos):
@@ -48,7 +48,7 @@ def postar(titulo, link):
     if "youtube.com" in link:
         mensagem = {"content": f"🎬 **Vídeo novo sobre a Corrida!**\n{link}"}
     else:
-        # o Google Notícias manda o título como "Manchete - Veículo"
+        
         manchete, separador, fonte = titulo.rpartition(" - ")
         if not separador:
             manchete, fonte = titulo, "Google Notícias"
@@ -77,7 +77,7 @@ def main():
     novos = [item for item in buscar() if item[1] not in vistos]
 
     if primeira_vez:
-        # evita despejar notícias antigas no canal
+        
         vistos.update(item[1] for item in novos[:-3])
         novos = novos[-3:]
 
@@ -85,7 +85,7 @@ def main():
         postar(titulo, link)
         vistos.add(chave)
         salvar(vistos)
-        time.sleep(2)  # respeita o limite do Discord
+        time.sleep(2)  
 
 
 if __name__ == "__main__":
